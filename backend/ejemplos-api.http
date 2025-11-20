@@ -1,0 +1,50 @@
+### Variables
+@baseUrl = http://localhost:3000
+
+### 1. Health Check - Endpoint por defecto de NestJS
+GET {{baseUrl}}
+
+###
+
+### 2. Obtener datos de serie temporal (última hora por defecto)
+GET {{baseUrl}}/arduino-iot/timeseries
+
+###
+
+### 3. Obtener datos con intervalo de 60 segundos
+GET {{baseUrl}}/arduino-iot/timeseries?interval=60
+
+###
+
+### 4. Obtener datos de un rango específico (ejemplo del enunciado)
+GET {{baseUrl}}/arduino-iot/timeseries?interval=60&from=2025-11-13T17:00:00Z&to=2025-11-13T18:00:00Z
+
+###
+
+### 5. Obtener datos con intervalo de 2 minutos
+GET {{baseUrl}}/arduino-iot/timeseries?interval=120
+
+###
+
+### 6. Obtener información de la propiedad por defecto
+GET {{baseUrl}}/arduino-iot/property
+
+###
+
+### 7. Obtener información de una propiedad específica
+GET {{baseUrl}}/arduino-iot/property/3783126a-2c05-4784-b49b-dd9fcfbb23ff
+
+###
+
+### 8. Obtener todas las propiedades del Thing
+GET {{baseUrl}}/arduino-iot/properties
+
+###
+
+### 9. Ejemplo con fechas dinámicas (última hora)
+@now = {{$datetime iso8601}}
+@oneHourAgo = {{$datetime iso8601 -1 h}}
+
+GET {{baseUrl}}/arduino-iot/timeseries?from={{oneHourAgo}}&to={{now}}
+
+###
